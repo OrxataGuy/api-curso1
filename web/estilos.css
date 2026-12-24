@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noche: #111328;
+  --color-tinta: #0e1022;
+  --color-panel: #1e2247;
+  --color-borde: #343b70;
+  --color-nata: #f4f4fa;
+  --color-gris: #a9aecb;
+  --color-sol: #f6c43c;
+  --color-cielo: #38d3e0;
+  --color-hoja: #46c478;
+  --color-fresa: #ff8080;
+
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-noche font-medium text-nata antialiased;
+  }
+
+  /* Sin ligaduras: en una dirección, cada carácter tiene que verse tal cual. */
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sol;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  dialog::backdrop {
+    @apply bg-tinta/80;
+  }
+}

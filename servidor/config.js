@@ -1,6 +1,8 @@
 // Todo lo que se puede ajustar, en un solo sitio.
 // Lo secreto o personal llega por variables de entorno: aquí solo está su nombre.
 
+export { limites } from "../comun/limites.js";
+
 const { env } = process;
 
 const lista = (texto = "") =>
@@ -19,9 +21,10 @@ export const mongo = {
   baseDeDatos: env.MONGODB_BD || undefined,
 };
 
+// Una cuenta de Google y su contraseña de aplicación, que Google enseña con espacios.
 export const correo = {
-  clave: env.RESEND_API_KEY,
-  remitente: env.CORREO_REMITENTE,
+  cuenta: env.MAIL_USER,
+  clave: env.MAIL_SENDER?.replaceAll(" ", ""),
 };
 
 export const claveTareas = env.CRON_SECRET;
@@ -39,13 +42,8 @@ export const titularCompleto = Object.values(titular).every(Boolean);
 export const registroAbierto = env.REGISTRO_ABIERTO === "si" && titularCompleto;
 export const correosPrueba = lista(env.CORREOS_PRUEBA);
 
-export const limites = {
-  viajes: 30,
-  titulo: 80,
-  texto: 1000,
-  foto: 500,
-  motivo: 1000,
-};
+// Gmail corta a partir de 500 al día. Este tope también protege la cuenta de un abuso.
+export const correosPorDia = 300;
 
 export const plazos = {
   minutosEnlace: 15,

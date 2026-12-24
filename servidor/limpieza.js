@@ -6,7 +6,7 @@ import { plazos } from "./config.js";
 import { enviarAvisoDeBorrado } from "./correo.js";
 import { crearEnlace } from "./seguridad.js";
 
-// Los planes gratuitos de correo tienen un tope diario. Lo que no quepa hoy se envía mañana.
+// Gmail tiene un tope de correos al día. Lo que no quepa hoy se envía mañana.
 const AVISOS_POR_DIA = 50;
 const MINUTOS_POR_DIA = 24 * 60;
 
@@ -35,16 +35,17 @@ const avisar = async () => {
 };
 
 const borrar = async () => {
-  const olvidados = await coleccion("blogs")
-    .find({
-      actividad: { $lte: haceDias(plazos.diasBorrado) },
-      avisado: { $lte: haceDias(plazos.diasMinimosTrasAviso) },
-    })
-    .project({ _id: 1 })
-    .toArray();
+  const olvidado = {
+    actividad: { $lte: haceDias(plazos.diasBorrado) },
+    avisado: { $lte: haceDias(plazos.diasMinimosTrasAviso) },
+  };
+  const olvidados = await coleccion("blogs").find(olvidado).project({ _id: 1 }).toArray();
 
-  for (const { _id } of olvidados) await borrarBlog(_id);
-  return olvidados.length;
+  let borrados = 0;
+  for (const { _id } of olvidados) {
+    if (await borrarBlog(_id, olvidado)) borrados += 1;
+  }
+  return borrados;
 };
 
 export const limpiar = async () => {

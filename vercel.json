@@ -1,8 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "express",
-  "cleanUrls": true,
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD ./",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "schedules": {
     "limpieza": {
       "schedule": "0 9 * * *",

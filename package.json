@@ -4,11 +4,31 @@
   "private": true,
   "description": "API de viajes y panel del blog del curso 1 de OrxataGuy",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "dev": "node --env-file=.env --watch src/local.js",
+    "dev": "node --env-file=.env --watch-path=servidor --watch-path=comun servidor/local.js",
+    "build": "vite build",
     "test": "node --env-file=.env --test pruebas/*.test.js",
     "preparar": "node --env-file=.env scripts/preparar.js",
     "moderar": "node --env-file=.env scripts/moderar.js"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@vercel/functions": "^4.0.8",
+    "express": "^5.3.0",
+    "lucide-react": "^1.96.0",
+    "mongodb": "^8.0.0",
+    "nodemailer": "^11.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
   }
 }

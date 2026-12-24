@@ -46,9 +46,11 @@ export const crearBlog = async (correo) => {
 export const conservarBlog = (id) =>
   blogs().findOneAndUpdate({ _id: id }, { $set: conActividad() }, { returnDocument: "after" });
 
-export const borrarBlog = async (id) => {
-  await blogs().deleteOne({ _id: id });
-  await coleccion("sesiones").deleteMany({ blog: id });
+// La condición es para la limpieza: si el blog ha cambiado mientras tanto, no se borra.
+export const borrarBlog = async (id, condicion = {}) => {
+  const { deletedCount } = await blogs().deleteOne({ ...condicion, _id: id });
+  if (deletedCount) await coleccion("sesiones").deleteMany({ blog: id });
+  return deletedCount === 1;
 };
 
 export const seConservaHasta = (blog) =>
