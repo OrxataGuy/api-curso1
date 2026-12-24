@@ -1,0 +1,14 @@
+{
+  "name": "api-curso1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de viajes y panel del blog del curso 1 de OrxataGuy",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/local.js",
+    "test": "node --env-file=.env --test pruebas/*.test.js",
+    "preparar": "node --env-file=.env scripts/preparar.js",
+    "moderar": "node --env-file=.env scripts/moderar.js"
+  }
+}
